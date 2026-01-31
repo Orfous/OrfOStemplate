@@ -1,7 +1,7 @@
-# [[icedos.repositories]]
-# url = "github:icedos/cosmic"
+[[icedos.repositories]]
+url = "github:icedos/cosmic"
 
-# [icedos.desktop.cosmic.users.orfous]
+[icedos.desktop.cosmic.users.orfous]
 # startupScript = "steam & signal-desktop"
 
 # [icedos.desktop.cosmic.users.work]
@@ -13,47 +13,60 @@
 # position = "Bottom" # Left, Right, Top, Bottom
 # size = "S" # XS, S, M, L, XL
 
-# [icedos.desktop.cosmic.panel.plugins]
-# left = ["com.system76.CosmicAppList"]
-# center = []
-# right = [
-#   "com.system76.CosmicAppletStatusArea",
-#   "com.system76.CosmicAppletInputSources",
-#   "com.system76.CosmicAppletBluetooth",
-#   "com.system76.CosmicAppletAudio",
-#   "com.system76.CosmicAppletBattery",
-#   "com.system76.CosmicAppletNetwork",
-#   "com.system76.CosmicAppletNotifications",
-#   "com.system76.CosmicAppletTime",
-#   "com.system76.CosmicAppletPower",
-# ]
+[icedos.desktop.cosmic.panel.plugins]
+left = ["com.system76.CosmicAppletWorkspaces"]
+center = ["com.system76.CosmicAppletTime"]
+right = [
+  "com.system76.CosmicAppletStatusArea",
+  "com.system76.CosmicAppletInputSources",
+  "com.system76.CosmicAppletBluetooth",
+  "com.system76.CosmicAppletAudio",
+  "com.system76.CosmicAppletBattery",
+  "com.system76.CosmicAppletNetwork",
+  "com.system76.CosmicAppletPower",
+]
 
-# [icedos.desktop.cosmic.input.keyboard]
-# superKeyAction = "Launcher" # Launcher, WorkspaceOverview, AppLibrary, Disable
+[icedos.desktop.cosmic.input.keyboard]
+superKeyAction = "WorkspaceOverview" # Launcher, WorkspaceOverview, AppLibrary, Disable
 
-# [[icedos.desktop.cosmic.input.keyboard.shortcuts]]
-# command = "kitty"
-# description = "Kitty"
-# keys = ["Super+x", "Super+Greek_xi"]
-# variant = "Spawn"
+[[icedos.desktop.cosmic.input.keyboard.shortcuts]]
+command = "kitty"
+description = "Kitty"
+keys = ["Super+x", "Super+Greek_xi"]
+variant = "Spawn"
 
-# [[icedos.desktop.cosmic.input.keyboard.shortcuts]]
-# command = "cosmic-files"
-# description = "Files"
-# keys = ["Super+e", "Super+Greek_epsilon"]
-# variant = "Spawn"
+[[icedos.desktop.cosmic.input.keyboard.shortcuts]]
+command = "nautilus"
+description = "Files"
+keys = ["Super+e", "Super+Greek_epsilon"]
+variant = "Spawn"
 
-# [[icedos.desktop.cosmic.input.keyboard.shortcuts]]
-# command = "walker-clipboard"
-# description = "Clipboard Manager"
-# keys = ["Super+v", "Super+Greek_omega"]
-# variant = "Spawn"
+[icedos.desktop.cosmic]
+disableExcludedPackagesWarning = true
+excludeDefaultPackages = [
+  "cosmic-applibrary",
+  "cosmic-files",
+  "cosmic-initial-setup",
+  "cosmic-launcher",
+]
 
-# [[icedos.desktop.cosmic.input.keyboard.shortcuts]]
-# command = "walker-emojis"
-# description = "Emoji Picker"
-# keys = ["Super+slash"]
-# variant = "Spawn"
+[[icedos.desktop.cosmic.input.keyboard.shortcuts]]
+command = "walker-clipboard"
+description = "Clipboard Manager"
+keys = ["Super+v", "Super+Greek_omega"]
+variant = "Spawn"
+
+[[icedos.desktop.cosmic.input.keyboard.shortcuts]]
+command = "walker-emojis"
+description = "Emoji Picker"
+keys = ["Super+slash"]
+variant = "Spawn"
+
+[[icedos.desktop.cosmic.input.keyboard.shortcuts]]
+command = "walker-applications"
+description = "Application launcher"
+keys = ["Super+r", "Super+Greek_rho"]
+variant = "Spawn"
 
 # [icedos.desktop.cosmic.time]
 # date = true
@@ -73,7 +86,7 @@ modules = [
   "gamemode",
   "gamescope",
   "lact",
-  "librewolf",
+  # "librewolf",
   "lsfg-vk",
   "mangohud",
   "me3",
@@ -90,6 +103,8 @@ modules = [
   "wg-quick",
   "zenergy",
   "zenstates",
+  "helium",
+  "tailscale",
 ]
 
 # [icedos.applications.steam.session]
@@ -108,11 +123,14 @@ url = "github:icedos/gnome"
 fetchOptionalDependencies = true
 
 [[icedos.repositories]]
+url = "github:icedos/users"
+
+[[icedos.repositories]]
 url = "github:icedos/providers"
 modules = ["chaotic"]
 
 [icedos.applications]
-defaultBrowser = "librewolf.desktop"
+defaultBrowser = "helium.desktop"
 defaultEditor = "codium.desktop"
 extraPackages = [
   "discord",
@@ -136,6 +154,7 @@ extraPackages = [
   "bottles", # not a bottles
   "ckan", # A KSP mod manager
   "faugus-launcher",
+  "fragments", # BitTorrent client
 ]
 insecurePackages = []
 
@@ -158,7 +177,7 @@ generations = 15 # Number of generations that will always be kept
 extraArgs = ["--performance"]
 
 [icedos.applications.steam]
-beta = true
+beta = false
 cpuUsageWorkaround = true
 downloadsWorkaround = true
 
@@ -181,7 +200,7 @@ list = [
   "steam.desktop",
   "discord.desktop",
   "signal.desktop",
-  "librewolf.desktop",
+  "helium.desktop",
 ]
 
 [icedos.desktop.gnome.users.work.pinnedApps.arcmenu]
@@ -190,7 +209,7 @@ list = ["codium.desktop"]
 
 [icedos.desktop.gnome.users.work.pinnedApps.shell]
 enable = true
-list = ["steam.desktop", "signal-desktop.desktop", "librewolf.desktop"]
+list = ["steam.desktop", "signal-desktop.desktop", "helium.desktop"]
 
 [icedos.desktop.users.orfous]
 startupScript = ""
@@ -229,7 +248,7 @@ mountPoint = "/boot"
 # featureMask = "0xffffffff"
 
 [icedos.hardware.kernel]
-variant = "latest"
+version = "latest"
 
 [[icedos.hardware.mounts]]
 path = "/"
@@ -282,3 +301,55 @@ version = "23.05"
 # [[icedos.system.channels]]
 # name = "small"
 # url = "github:nixos/nixpkgs/nixos-unstable-small"
+
+[[icedos.applications.me3.profiles]]
+name = "nr"
+config = """
+profileVersion = "v1"
+start_online = true
+
+[[supports]]
+game = "nightrein"
+
+[[natives]]
+path = "/mnt/Games/nr/natives/disable-sharpening.dll"
+
+[[natives]]
+path = "/mnt/Games/nr/natives/remove-chromatic-aberration.dll"
+
+[[natives]]
+path = "/mnt/Games/nr/natives/remove-vignette.dll"
+
+[[natives]]
+path = "/mnt/Games/nr/natives/nrss/dxgi.dll"
+
+[[natives]]
+path = "/mnt/Games/nr/natives/nrss/nrss.dll"
+
+[[natives]]
+path = "/mnt/Games/nr/natives/ultrawide.dll"
+
+[[natives]]
+path = "/mnt/Games/nr/natives/unlock-fps/unlock-fps.dll"
+
+[[packages]]
+id = "blue-filter-removal"
+path = "/mnt/Games/nr/packages/blue-filter-removal"
+"""
+
+[[icedos.applications.me3.profiles]]
+name = "nr-cl"
+dependencies = ["nr"]
+config = """
+[[natives]]
+path = "/mnt/Games/nr/natives/cl_server_redirector.dll"
+"""
+
+[[icedos.applications.me3.profiles]]
+name = "nr-mcv"
+dependencies = ["nr", "nr-cl"]
+config = """
+[[packages]]
+id = "more-castle-variations"
+path = "/mnt/Games/nr/packages/more-castle-variations"
+"""
