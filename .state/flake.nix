@@ -56,6 +56,20 @@
       };
       url = "github:abenz1267/walker";
     };
+    icedos-github_icedos_cosmic = {
+      url = "github:icedos/cosmic/3110d2f9f5f5d5ac4188c23d840ec6626366c546";
+    };
+    icedos-github_icedos_cosmic-default-cosmic-manager = {
+      inputs = {
+        home-manager = {
+          follows = "home-manager";
+        };
+        nixpkgs = {
+          follows = "nixpkgs";
+        };
+      };
+      url = "github:HeitorAugustoLN/cosmic-manager";
+    };
     icedos-github_icedos_desktop = {
       url = "github:icedos/desktop/b04d1c10c6687303f06c2ead493ffa547142e4f1";
     };
@@ -71,8 +85,20 @@
     icedos-github_icedos_tweaks = {
       url = "github:icedos/tweaks/b73911a16e86fb8c075ea413fced1b4e78ded179";
     };
+    icedos-state = {
+      flake = false;
+      url = "path:/nix/store/yw05v41gq3nsv7jm2g5194n3471qan5b-icedos";
+    };
     nixpkgs = {
       url = "github:nixos/nixpkgs/nixos-unstable";
+    };
+    nur = {
+      inputs = {
+        nixpkgs = {
+          follows = "nixpkgs";
+        };
+      };
+      url = "github:nix-community/nur";
     };
   };
 

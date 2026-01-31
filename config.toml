@@ -123,9 +123,6 @@ url = "github:icedos/gnome"
 fetchOptionalDependencies = true
 
 [[icedos.repositories]]
-url = "github:icedos/users"
-
-[[icedos.repositories]]
 url = "github:icedos/providers"
 modules = ["chaotic"]
 
@@ -248,7 +245,7 @@ mountPoint = "/boot"
 # featureMask = "0xffffffff"
 
 [icedos.hardware.kernel]
-version = "latest"
+variant = "latest"
 
 [[icedos.hardware.mounts]]
 path = "/"
