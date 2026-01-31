@@ -1,10 +1,284 @@
+# [[icedos.repositories]]
+# url = "github:icedos/cosmic"
+
+# [icedos.desktop.cosmic.users.orfous]
+# startupScript = "steam & signal-desktop"
+
+# [icedos.desktop.cosmic.users.work]
+# startupScript = "slack"
+
+# [icedos.desktop.cosmic.panel]
+# autohide = true
+# favorites = ["steam", "discord", "signal", "librewolf"]
+# position = "Bottom" # Left, Right, Top, Bottom
+# size = "S" # XS, S, M, L, XL
+
+# [icedos.desktop.cosmic.panel.plugins]
+# left = ["com.system76.CosmicAppList"]
+# center = []
+# right = [
+#   "com.system76.CosmicAppletStatusArea",
+#   "com.system76.CosmicAppletInputSources",
+#   "com.system76.CosmicAppletBluetooth",
+#   "com.system76.CosmicAppletAudio",
+#   "com.system76.CosmicAppletBattery",
+#   "com.system76.CosmicAppletNetwork",
+#   "com.system76.CosmicAppletNotifications",
+#   "com.system76.CosmicAppletTime",
+#   "com.system76.CosmicAppletPower",
+# ]
+
+# [icedos.desktop.cosmic.input.keyboard]
+# superKeyAction = "Launcher" # Launcher, WorkspaceOverview, AppLibrary, Disable
+
+# [[icedos.desktop.cosmic.input.keyboard.shortcuts]]
+# command = "kitty"
+# description = "Kitty"
+# keys = ["Super+x", "Super+Greek_xi"]
+# variant = "Spawn"
+
+# [[icedos.desktop.cosmic.input.keyboard.shortcuts]]
+# command = "cosmic-files"
+# description = "Files"
+# keys = ["Super+e", "Super+Greek_epsilon"]
+# variant = "Spawn"
+
+# [[icedos.desktop.cosmic.input.keyboard.shortcuts]]
+# command = "walker-clipboard"
+# description = "Clipboard Manager"
+# keys = ["Super+v", "Super+Greek_omega"]
+# variant = "Spawn"
+
+# [[icedos.desktop.cosmic.input.keyboard.shortcuts]]
+# command = "walker-emojis"
+# description = "Emoji Picker"
+# keys = ["Super+slash"]
+# variant = "Spawn"
+
+# [icedos.desktop.cosmic.time]
+# date = true
+# weekday = true
+
+[[icedos.repositories]]
+url = "github:icedos/apps"
+# url = "path:/home/orfous/code/os/apps"
+fetchOptionalDependencies = true
+modules = [
+  "aagl",
+  "android-tools",
+  "bash",
+  "btop",
+  "celluloid",
+  "codium",
+  "gamemode",
+  "gamescope",
+  "lact",
+  "librewolf",
+  "lsfg-vk",
+  "mangohud",
+  "me3",
+  "nautilus",
+  "ncdu",
+  "podman",
+  "proton-launch",
+  "reigntweak",
+  "scx",
+  "solaar",
+  "steam",
+  "steam-session",
+  "walker",
+  "wg-quick",
+  "zenergy",
+  "zenstates",
+]
+
+# [icedos.applications.steam.session]
+# args = ["--hdr-enabled", "-W 3440", "-H 1440", "--output DP-1"]
+# steamArgs = []
+
+# [icedos.applications.steam.session.env]
+# DXVK_HDR = "1"
+
+[[icedos.repositories]]
+url = "github:icedos/desktop"
+modules = ["gdm"]
+
+[[icedos.repositories]]
+url = "github:icedos/gnome"
+fetchOptionalDependencies = true
+
+[[icedos.repositories]]
+url = "github:icedos/providers"
+modules = ["chaotic"]
+
+[icedos.applications]
+defaultBrowser = "librewolf.desktop"
+defaultEditor = "codium.desktop"
+extraPackages = [
+  "discord",
+  "gimp3", # GNU Image Manipulation Program
+  "gsound", # Small library for playing system sounds (required to show file properties in Nautilus)
+  # "handbrake", # Tool for converting video files and ripping DVDs
+  # "jetbrains.webstorm", # Professional IDE for Web and JavaScript development
+  "mission-center", # CPU, Memory, Disk, Network and GPU usage monitor
+  "mousai", # Song recognizer
+  "nodejs_20", # Node package manager
+  "pnpm", # Fast, disk space efficient package manager for JavaScript
+  "protonvpn-gui",
+  "signal-desktop",
+  "ungoogled-chromium", # Chromium with dependencies on Google web services removed
+  "warp", # File sync
+
+  "obsidian", # A note taking app
+  "pavucontrol", # Sound manager
+  # "stremio", # A media torrent aggregator
+  "spotify", # A sound media streaming platform
+  "bottles", # not a bottles
+  "ckan", # A KSP mod manager
+  "faugus-launcher",
+]
+insecurePackages = []
+
+[icedos.applications.codium.users.orfous]
+autoSave = "onFocusChange"
+formatOnPaste = false
+
+[icedos.applications.git.users.orfous]
+username = "Orfous"
+email = "orfous29@gmail.com"
+
+[icedos.applications.mangohud]
+fpsLimit = "165,144,120,90,60,30,0"
+
+[icedos.applications.nh.gc]
+days = 10 # Number of days before a generation can be deleted
+generations = 15 # Number of generations that will always be kept
+
+[icedos.applications.scx]
+extraArgs = ["--performance"]
+
+[icedos.applications.steam]
+beta = true
+cpuUsageWorkaround = true
+downloadsWorkaround = true
+
+[icedos.applications.wg-quick]
+interfaces = ["desktop-ro-70"]
+
+[icedos.applications.zenstates]
+serviceArgs = "-p 0 -v 3C -f A0" # Pstate 0, 1.175 voltage, 4000 clock speed
+
+[icedos.desktop.gnome]
+titlebarLayout = "appmenu:minimize,close"
+
+[icedos.desktop.gnome.extensions]
+arcmenu = false
+dashToPanel = false
+
+[icedos.desktop.gnome.users.orfous.pinnedApps.shell]
+enable = true
+list = [
+  "steam.desktop",
+  "discord.desktop",
+  "signal.desktop",
+  "librewolf.desktop",
+]
+
+[icedos.desktop.gnome.users.work.pinnedApps.arcmenu]
+enable = true
+list = ["codium.desktop"]
+
+[icedos.desktop.gnome.users.work.pinnedApps.shell]
+enable = true
+list = ["steam.desktop", "signal-desktop.desktop", "librewolf.desktop"]
+
+[icedos.desktop.users.orfous]
+startupScript = ""
+
+[icedos.desktop.users.orfous.idle.lock]
+enable = false
+
+[icedos.desktop.users.orfous.idle.disableMonitors]
+seconds = 300
+
+[icedos.desktop.users.orfous.idle.suspend]
+enable = false
+
 [[icedos.repositories]]
 url = "github:icedos/hardware"
+modules = [
+  "bluetooth",
+  "disable-ipv6",
+  "graphics",
+  "kernel",
+  "monitors",
+  "mounts",
+  "pipewire",
+  "radeon",
+  "ryzen",
+  "systemd-boot",
+  "uinput",
+  "upower",
+  "zram",
+]
 
 [icedos.hardware.bootloaders.systemd-boot]
 mountPoint = "/boot"
 
-[icedos.system]
-version = "25.11"
+# [icedos.hardware.graphics.radeon]
+# featureMask = "0xffffffff"
 
-[icedos.users.username]
+[icedos.hardware.kernel]
+variant = "latest"
+
+[[icedos.hardware.mounts]]
+path = "/"
+device = "/dev/disk/by-uuid/2d2507f5-9d13-4580-9b63-7847206f17bb"
+fsType = "btrfs"
+flags = ["compress=zstd", "nofail", "x-gvfs-show"]
+
+[[icedos.hardware.mounts]]
+path = "/mnt/Games"
+device = "/dev/disk/by-uuid/99d9fc7b-2a21-42da-a05e-1f5881bb5081"
+fsType = "btrfs"
+flags = ["compress=zstd", "nofail", "x-gvfs-show"]
+
+[[icedos.hardware.mounts]]
+path = "/mnt/Harder Drive"
+device = "/dev/disk/by-uuid/0b17e5e9-a2f1-4350-b0e9-740187d016ce"
+fsType = "btrfs"
+flags = ["compress=zstd", "nofail", "x-gvfs-show"]
+
+
+# [[icedos.hardware.mounts]]
+# path = "/mnt/Windows"
+# device = "/dev/disk/by-uuid/3032AC4732AC13BE"
+# fsType = "ntfs"
+# flags = ["nofail", "x-gvfs-show"]
+
+[[icedos.hardware.monitors]]
+name = "DP-0"
+resolution = "2560x1440"
+refreshRate = 165
+position = "0x0"
+
+[[icedos.hardware.monitors]]
+name = "HDMI-0"
+resolution = "1920x1080"
+refreshRate = 60
+position = "2560x360"
+
+[[icedos.repositories]]
+url = "github:icedos/tweaks"
+modules = ["gaming", "kernel"]
+
+[icedos.users.orfous]
+description = "Orfous"
+
+[icedos.system]
+generations = 30
+version = "23.05"
+
+# [[icedos.system.channels]]
+# name = "small"
+# url = "github:nixos/nixpkgs/nixos-unstable-small"
